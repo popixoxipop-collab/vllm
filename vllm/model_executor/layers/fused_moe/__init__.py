@@ -16,6 +16,10 @@ from vllm.model_executor.layers.fused_moe.config import (
 from vllm.model_executor.layers.fused_moe.fused_moe_method_base import (
     FusedMoEMethodBase,
 )
+from vllm.model_executor.layers.fused_moe.adaptive_expert_quant import (
+    AdaptiveExpertDispatcher,
+    apply_adaptive_expert_quant,
+)
 from vllm.model_executor.layers.fused_moe.layer import (
     FusedMoE,
     FusedMoeWeightScaleSupported,
@@ -52,6 +56,8 @@ def get_config() -> dict[str, Any] | None:
 
 
 __all__ = [
+    "AdaptiveExpertDispatcher",
+    "apply_adaptive_expert_quant",
     "FusedMoE",
     "FusedMoERouter",
     "FusedMoEConfig",
